@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+    --color-background: #160f19;
+    --color-surface: #211725;
+    --color-surface-light: #2d2031;
+    --color-violet-dark: #502d55;
+    --color-mauve: #935073;
+    --color-peach: #f6dbc0;
+    --color-cream: #f8f4e9;
+    --color-secondary: #c5b7c8;
+    --color-rose-soft: #e4afc8;
+
+    --font-sans: Arial, Helvetica, sans-serif;
+}
