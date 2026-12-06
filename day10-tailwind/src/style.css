@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #160f19;
+    --color-surface: #211725;
+    --color-surface-light: #2d2031;
+    --color-violet-dark: #502d55;
+    --color-mauve: #935073;
+    --color-peach: #f6dbc0;
+    --color-cream: #f8f4e9;
+    --color-secondary: #c5b7c8;
+    --color-rose-soft: #e4afc8;
+
+    --font-sans: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   DAY 10 - Responsive Dashboard & Auth
+======================================== */
+
+/* Global keyboard focus */
+
+@layer base {
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        @apply outline-2 outline-offset-4 outline-peach;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+}
+
+
+/* Reusable Components */
+
+@layer components {
+
+    /* Dashboard Card */
+
+    .dashboard-card {
+        @apply rounded-2xl
+               border border-peach/10
+               bg-surface
+               p-5 sm:p-6
+               shadow-lg
+               transition
+               hover:border-mauve/50;
+    }
+
+
+    /* Authentication Label */
+
+    .auth-label {
+        @apply mb-2 block
+               text-sm font-semibold
+               text-cream;
+    }
+
+
+    /* Authentication Input */
+
+    .auth-input {
+        @apply w-full
+               rounded-xl
+               border border-mauve/40
+               bg-surface-light
+               px-4 py-3
+               text-cream
+               placeholder:text-secondary/60
+               transition
+               focus:border-peach
+               focus:outline-none
+               focus:ring-2
+               focus:ring-peach/30
+               disabled:cursor-not-allowed
+               disabled:opacity-50;
+    }
+
+
+    /* Error State */
+
+    .auth-input[aria-invalid="true"] {
+        @apply border-red-400
+               focus:border-red-400
+               focus:ring-red-400/30;
+    }
+
+
+    /* Error Message */
+
+    .auth-error {
+        @apply mt-2 text-sm text-red-300;
+    }
+
+
+    /* Authentication Button */
+
+    .auth-button {
+        @apply w-full
+               rounded-xl
+               bg-peach
+               px-4 py-3
+               font-bold
+               text-background
+               transition
+               hover:bg-cream
+               active:scale-95
+               disabled:cursor-not-allowed
+               disabled:opacity-50
+               disabled:active:scale-100;
+    }
+
+}

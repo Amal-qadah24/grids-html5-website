@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TaskFlow</title>
+</head>
+
+<body class="bg-background text-cream font-sans">
+
+    <div class="min-h-screen lg:flex">
+
+        <!-- ================= T04: SIDEBAR ================= -->
+
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-50 hidden w-64
+                   shrink-0 flex-col bg-surface
+                   border-r border-peach/10 p-6
+                   overflow-y-auto
+                   lg:sticky lg:top-0 lg:flex lg:h-screen">
+
+            <!-- Logo -->
+
+            <div class="flex items-center justify-between">
+
+                <a href="./index.html"
+                    class="flex items-center gap-2 text-2xl font-extrabold">
+
+                    <span class="grid size-9 place-items-center
+                                 rounded-xl bg-mauve text-peach">
+                        ✦
+                    </span>
+
+                    <span>
+                        task<span class="text-peach">flow.</span>
+                    </span>
+
+                </a>
+
+                <button id="close-sidebar"
+                    type="button"
+                    aria-label="Close navigation"
+                    class="rounded-lg p-2 hover:bg-surface-light
+                           focus-visible:outline-2
+                           focus-visible:outline-peach lg:hidden">
+                    ✕
+                </button>
+
+            </div>
+
+            <!-- Navigation -->
+
+            <p class="mt-12 mb-4 text-xs font-bold
+                      tracking-widest text-secondary">
+                WORKSPACE
+            </p>
+
+            <nav class="flex flex-col gap-2"
+                 aria-label="Dashboard navigation">
+
+                <a href="#overview"
+                    aria-current="page"
+                    class="sidebar-link flex items-center gap-3
+                           rounded-xl bg-violet-dark px-4 py-3
+                           font-semibold text-peach transition">
+                    <span aria-hidden="true">▦</span>
+                    Overview
+                </a>
+
+                <a href="#projects"
+                    class="sidebar-link flex items-center gap-3
+                           rounded-xl px-4 py-3 text-secondary
+                           transition hover:bg-surface-light
+                           hover:text-peach">
+                    <span aria-hidden="true">▤</span>
+                    Projects
+                </a>
+
+                <a href="#tasks"
+                    class="sidebar-link flex items-center gap-3
+                           rounded-xl px-4 py-3 text-secondary
+                           transition hover:bg-surface-light
+                           hover:text-peach">
+                    <span aria-hidden="true">☰</span>
+                    Task boards
+                </a>
+
+                <a href="#reports"
+                    class="sidebar-link flex items-center gap-3
+                           rounded-xl px-4 py-3 text-secondary
+                           transition hover:bg-surface-light
+                           hover:text-peach">
+                    <span aria-hidden="true">◷</span>
+                    Reports
+                </a>
+
+            </nav>
+
+            <!-- Account -->
+
+            <div class="mt-auto border-t border-peach/10 pt-6">
+
+                <div class="flex items-center gap-3">
+
+                    <span class="grid size-10 place-items-center
+                                 rounded-full bg-mauve font-bold">
+                        TF
+                    </span>
+
+                    <div>
+                        <p class="font-semibold">TaskFlow User</p>
+                        <p class="text-xs text-secondary">
+                            Team workspace
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="./login.html"
+                    class="mt-4 block rounded-xl px-4 py-3
+                           text-secondary transition
+                           hover:bg-surface-light hover:text-peach">
+                    ↪ Sign in
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Mobile Overlay -->
+
+        <div id="sidebar-overlay"
+            class="fixed inset-0 z-40 hidden bg-black/60 lg:hidden"
+            aria-hidden="true">
+        </div>
+
+
+        <!-- ================= T05: DASHBOARD ================= -->
+
+        <main class="min-w-0 flex-1">
+
+            <!-- Dashboard Header -->
+
+            <header class="sticky top-0 z-30 flex items-center
+                           justify-between gap-4 border-b
+                           border-peach/10 bg-surface/95
+                           px-4 py-4 backdrop-blur-lg sm:px-6">
+
+                <div class="flex items-center gap-3">
+
+                    <button id="open-sidebar"
+                        type="button"
+                        aria-label="Open navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                        class="rounded-lg bg-surface-light p-3
+                               text-peach hover:bg-violet-dark
+                               lg:hidden">
+                        ☰
+                    </button>
+
+                    <span class="text-sm text-secondary">
+                        Workspace / Overview
+                    </span>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <a href="./index.html"
+                        class="hidden text-sm text-secondary
+                               hover:text-peach sm:block">
+                        Home
+                    </a>
+
+                    <a href="./login.html"
+                        aria-label="Account"
+                        class="grid size-10 place-items-center
+                               rounded-full bg-mauve font-bold
+                               hover:bg-violet-dark">
+                        TF
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+
+            <div id="overview"
+                class="mx-auto max-w-7xl space-y-8
+                       p-4 sm:p-6 lg:p-8 scroll-mt-24">
+
+                <!-- Welcome -->
+
+                <section class="flex flex-col justify-between
+                                gap-4 sm:flex-row sm:items-center">
+
+                    <div>
+
+                        <p class="text-sm font-semibold text-rose-soft">
+                            YOUR WORKSPACE
+                        </p>
+
+                        <h1 class="mt-2 text-3xl font-extrabold
+                                   tracking-tight sm:text-4xl">
+
+                            Team <span class="text-peach">overview.</span>
+
+                        </h1>
+
+                        <p class="mt-2 text-secondary">
+                            Keep track of your team's progress.
+                        </p>
+
+                    </div>
+
+                    <span class="self-start rounded-full border
+                                 border-mauve/40 bg-surface-light
+                                 px-4 py-2 text-sm text-rose-soft">
+                        Demo workspace
+                    </span>
+
+                </section>
+
+
+                <!-- KPI Cards -->
+
+                <section id="tasks"
+                    aria-label="Workspace statistics"
+                    class="grid grid-cols-1 gap-4
+                           sm:grid-cols-2 xl:grid-cols-3 scroll-mt-24">
+
+                    <!-- Card 1 -->
+
+                    <article class="dashboard-card">
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-secondary">
+                                Total projects
+                            </p>
+
+                            <span class="grid size-10 place-items-center
+                                         rounded-xl bg-violet-dark text-peach">
+                                ▤
+                            </span>
+
+                        </div>
+
+                        <strong class="mt-4 block text-4xl
+                                       font-extrabold text-peach">
+                            12
+                        </strong>
+
+                        <p class="mt-2 text-sm text-green-300">
+                            +2 this month
+                        </p>
+
+                    </article>
+
+                    <!-- Card 2 -->
+
+                    <article class="dashboard-card">
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-secondary">
+                                In progress
+                            </p>
+
+                            <span class="grid size-10 place-items-center
+                                         rounded-xl bg-violet-dark text-peach">
+                                ◷
+                            </span>
+
+                        </div>
+
+                        <strong class="mt-4 block text-4xl
+                                       font-extrabold text-peach">
+                            28
+                        </strong>
+
+                        <p class="mt-2 text-sm text-rose-soft">
+                            Active tasks
+                        </p>
+
+                    </article>
+
+                    <!-- Card 3 -->
+
+                    <article class="dashboard-card sm:col-span-2
+                                    xl:col-span-1">
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-secondary">
+                                Completed
+                            </p>
+
+                            <span class="grid size-10 place-items-center
+                                         rounded-xl bg-violet-dark text-peach">
+                                ✓
+                            </span>
+
+                        </div>
+
+                        <strong class="mt-4 block text-4xl
+                                       font-extrabold text-peach">
+                            84%
+                        </strong>
+
+                        <p class="mt-2 text-sm text-green-300">
+                            On track
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Project Progress -->
+
+                <section id="reports"
+                    class="dashboard-card space-y-6 scroll-mt-24">
+
+                    <div>
+
+                        <h2 class="text-xl font-bold">
+                            Project progress
+                        </h2>
+
+                        <p class="mt-1 text-sm text-secondary">
+                            Monitor your active projects.
+                        </p>
+
+                    </div>
+
+                    <!-- Project 1 -->
+
+                    <div>
+
+                        <div class="mb-3 flex justify-between gap-2 text-sm">
+
+                            <span>Website redesign</span>
+                            <span class="text-peach">75%</span>
+
+                        </div>
+
+                        <div class="h-3 overflow-hidden
+                                    rounded-full bg-surface-light"
+                            role="progressbar"
+                            aria-label="Website redesign"
+                            aria-valuenow="75"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+
+                            <div class="h-full w-3/4
+                                        rounded-full bg-peach">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Project 2 -->
+
+                    <div>
+
+                        <div class="mb-3 flex justify-between gap-2 text-sm">
+
+                            <span>Mobile app launch</span>
+                            <span class="text-rose-soft">48%</span>
+
+                        </div>
+
+                        <div class="h-3 overflow-hidden
+                                    rounded-full bg-surface-light"
+                            role="progressbar"
+                            aria-label="Mobile app launch"
+                            aria-valuenow="48"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+
+                            <div class="h-full w-[48%]
+                                        rounded-full bg-mauve">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Project 3 -->
+
+                    <div>
+
+                        <div class="mb-3 flex justify-between gap-2 text-sm">
+
+                            <span>Brand identity</span>
+                            <span class="text-rose-soft">92%</span>
+
+                        </div>
+
+                        <div class="h-3 overflow-hidden
+                                    rounded-full bg-surface-light"
+                            role="progressbar"
+                            aria-label="Brand identity"
+                            aria-valuenow="92"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+
+                            <div class="h-full w-[92%]
+                                        rounded-full bg-rose-soft">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Recent Projects Table -->
+
+                <section id="projects"
+                    class="dashboard-card scroll-mt-24">
+
+                    <h2 class="text-xl font-bold">
+                        Recent projects
+                    </h2>
+
+                    <p class="mt-1 mb-6 text-sm text-secondary">
+                        Overview of your team's latest work.
+                    </p>
+
+                    <div class="overflow-x-auto"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Scrollable projects table">
+
+                        <table class="w-full text-left text-sm
+                                      whitespace-nowrap">
+
+                            <thead class="bg-surface-light text-secondary">
+
+                                <tr>
+                                    <th scope="col" class="p-4">Project</th>
+                                    <th scope="col" class="p-4">Team</th>
+                                    <th scope="col" class="p-4">Progress</th>
+                                    <th scope="col" class="p-4">Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody class="divide-y divide-peach/10">
+
+                                <tr class="transition hover:bg-surface-light">
+
+                                    <td class="p-4 font-semibold">
+                                        Website redesign
+                                    </td>
+
+                                    <td class="p-4 text-secondary">
+                                        Design
+                                    </td>
+
+                                    <td class="p-4">75%</td>
+
+                                    <td class="p-4">
+                                        <span class="rounded-full
+                                                     bg-yellow-500/15
+                                                     px-3 py-1
+                                                     text-xs text-yellow-300">
+                                            In progress
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr class="transition hover:bg-surface-light">
+
+                                    <td class="p-4 font-semibold">
+                                        Mobile app launch
+                                    </td>
+
+                                    <td class="p-4 text-secondary">
+                                        Development
+                                    </td>
+
+                                    <td class="p-4">48%</td>
+
+                                    <td class="p-4">
+                                        <span class="rounded-full
+                                                     bg-yellow-500/15
+                                                     px-3 py-1
+                                                     text-xs text-yellow-300">
+                                            In progress
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr class="transition hover:bg-surface-light">
+
+                                    <td class="p-4 font-semibold">
+                                        Brand identity
+                                    </td>
+
+                                    <td class="p-4 text-secondary">
+                                        Creative
+                                    </td>
+
+                                    <td class="p-4">92%</td>
+
+                                    <td class="p-4">
+                                        <span class="rounded-full
+                                                     bg-green-500/15
+                                                     px-3 py-1
+                                                     text-xs text-green-300">
+                                            In review
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="border-t border-peach/10
+                               pt-6 text-center text-sm text-secondary">
+                    © 2026 TaskFlow. Frontend demonstration.
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
