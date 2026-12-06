@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | TaskFlow</title>
+</head>
+
+<body class="bg-background font-sans text-cream">
+
+    <div class="min-h-screen lg:flex">
+
+        <div id="app-sidebar"></div>
+
+        <main class="min-w-0 flex-1">
+
+            <div id="app-header"></div>
+
+            <div class="page-container space-y-8">
+
+                <section>
+
+                    <p class="page-eyebrow">ANALYTICS</p>
+
+                    <h1 class="page-title">
+                        Reports & <span class="text-peach">insights.</span>
+                    </h1>
+
+                    <p class="mt-3 text-secondary">
+                        Track productivity and team performance.
+                    </p>
+
+                </section>
+
+
+                <!-- Statistics -->
+
+                <section class="grid grid-cols-1 gap-4
+                                sm:grid-cols-2 xl:grid-cols-3">
+
+                    <article class="dashboard-card">
+
+                        <p class="text-secondary">Completed tasks</p>
+
+                        <strong class="mt-3 block text-4xl
+                                       font-extrabold text-peach">
+
+                            48
+
+                        </strong>
+
+                        <p class="mt-2 text-sm text-green-300">
+                            +12 this week
+                        </p>
+
+                    </article>
+
+                    <article class="dashboard-card">
+
+                        <p class="text-secondary">Productivity</p>
+
+                        <strong class="mt-3 block text-4xl
+                                       font-extrabold text-peach">
+
+                            84%
+
+                        </strong>
+
+                        <p class="mt-2 text-sm text-green-300">
+                            +6% this week
+                        </p>
+
+                    </article>
+
+                    <article class="dashboard-card">
+
+                        <p class="text-secondary">Active projects</p>
+
+                        <strong class="mt-3 block text-4xl
+                                       font-extrabold text-peach">
+
+                            12
+
+                        </strong>
+
+                        <p class="mt-2 text-sm text-rose-soft">
+                            Team workspace
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Weekly Chart -->
+
+                <section class="dashboard-card">
+
+                    <h2 class="text-xl font-bold">
+                        Weekly productivity
+                    </h2>
+
+                    <p class="mt-2 text-sm text-secondary">
+                        Daily productivity percentages.
+                    </p>
+
+                    <svg viewBox="0 0 360 220"
+                        class="mt-6 w-full"
+                        role="img"
+                        aria-labelledby="chart-title chart-description">
+
+                        <title id="chart-title">
+                            Weekly productivity chart
+                        </title>
+
+                        <desc id="chart-description">
+                            Monday 40%, Tuesday 65%, Wednesday 50%,
+                            Thursday 85%, Friday 75%, Saturday 90%,
+                            Sunday 100%.
+                        </desc>
+
+                        <!-- Grid Lines -->
+
+                        <g stroke="#502d55" stroke-dasharray="4 4">
+
+                            <line x1="35" y1="20" x2="345" y2="20"/>
+                            <line x1="35" y1="60" x2="345" y2="60"/>
+                            <line x1="35" y1="100" x2="345" y2="100"/>
+                            <line x1="35" y1="140" x2="345" y2="140"/>
+                            <line x1="35" y1="180" x2="345" y2="180"/>
+
+                        </g>
+
+                        <!-- Y Labels -->
+
+                        <g fill="#c5b7c8" font-size="9">
+
+                            <text x="3" y="23">100%</text>
+                            <text x="8" y="63">75%</text>
+                            <text x="8" y="103">50%</text>
+                            <text x="8" y="143">25%</text>
+                            <text x="14" y="183">0%</text>
+
+                        </g>
+
+                        <!-- Bars -->
+
+                        <g fill="#935073">
+
+                            <rect x="43" y="116" width="28" height="64" rx="4"/>
+                            <rect x="87" y="76" width="28" height="104" rx="4"/>
+                            <rect x="131" y="100" width="28" height="80" rx="4"/>
+                            <rect x="175" y="44" width="28" height="136" rx="4"/>
+                            <rect x="219" y="60" width="28" height="120" rx="4"/>
+                            <rect x="263" y="36" width="28" height="144" rx="4"/>
+
+                        </g>
+
+                        <rect x="307" y="20"
+                            width="28" height="160" rx="4"
+                            fill="#f6dbc0"/>
+
+                        <!-- Day Labels -->
+
+                        <g fill="#c5b7c8"
+                            font-size="9"
+                            text-anchor="middle">
+
+                            <text x="57" y="200">Mon</text>
+                            <text x="101" y="200">Tue</text>
+                            <text x="145" y="200">Wed</text>
+                            <text x="189" y="200">Thu</text>
+                            <text x="233" y="200">Fri</text>
+                            <text x="277" y="200">Sat</text>
+                            <text x="321" y="200">Sun</text>
+
+                        </g>
+
+                    </svg>
+
+                </section>
+
+
+                <!-- Team Performance -->
+
+                <section class="dashboard-card space-y-5">
+
+                    <h2 class="text-xl font-bold">
+                        Team performance
+                    </h2>
+
+                    <div>
+
+                        <div class="flex justify-between text-sm">
+                            <span>Design</span>
+                            <span>90%</span>
+                        </div>
+
+                        <progress class="project-progress"
+                            value="90" max="100"
+                            aria-label="Design team performance">
+                        </progress>
+
+                    </div>
+
+                    <div>
+
+                        <div class="flex justify-between text-sm">
+                            <span>Development</span>
+                            <span>85%</span>
+                        </div>
+
+                        <progress class="project-progress"
+                            value="85" max="100"
+                            aria-label="Development team performance">
+                        </progress>
+
+                    </div>
+
+                    <div>
+
+                        <div class="flex justify-between text-sm">
+                            <span>Marketing</span>
+                            <span>72%</span>
+                        </div>
+
+                        <progress class="project-progress"
+                            value="72" max="100"
+                            aria-label="Marketing team performance">
+                        </progress>
+
+                    </div>
+
+                </section>
+
+                <p class="text-sm text-secondary">
+                    Reports contain illustrative demonstration data.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>

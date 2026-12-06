@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #160f19;
+    --color-surface: #211725;
+    --color-surface-light: #2d2031;
+    --color-violet-dark: #502d55;
+    --color-mauve: #935073;
+    --color-peach: #f6dbc0;
+    --color-cream: #f8f4e9;
+    --color-secondary: #c5b7c8;
+    --color-rose-soft: #e4afc8;
+
+    --font-sans: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   DAY 10 - Responsive Dashboard & Auth
+======================================== */
+
+/* Global keyboard focus */
+
+@layer base {
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        @apply outline-2 outline-offset-4 outline-peach;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+}
+
+
+/* Reusable Components */
+
+@layer components {
+
+    /* Dashboard Card */
+
+    .dashboard-card {
+        @apply rounded-2xl
+               border border-peach/10
+               bg-surface
+               p-5 sm:p-6
+               shadow-lg
+               transition
+               hover:border-mauve/50;
+    }
+
+
+    /* Authentication Label */
+
+    .auth-label {
+        @apply mb-2 block
+               text-sm font-semibold
+               text-cream;
+    }
+
+
+    /* Authentication Input */
+
+    .auth-input {
+        @apply w-full
+               rounded-xl
+               border border-mauve/40
+               bg-surface-light
+               px-4 py-3
+               text-cream
+               placeholder:text-secondary/60
+               transition
+               focus:border-peach
+               focus:outline-none
+               focus:ring-2
+               focus:ring-peach/30
+               disabled:cursor-not-allowed
+               disabled:opacity-50;
+    }
+
+
+    /* Error State */
+
+    .auth-input[aria-invalid="true"] {
+        @apply border-red-400
+               focus:border-red-400
+               focus:ring-red-400/30;
+    }
+
+
+    /* Error Message */
+
+    .auth-error {
+        @apply mt-2 text-sm text-red-300;
+    }
+
+
+    /* Authentication Button */
+
+    .auth-button {
+        @apply w-full
+               rounded-xl
+               bg-peach
+               px-4 py-3
+               font-bold
+               text-background
+               transition
+               hover:bg-cream
+               active:scale-95
+               disabled:cursor-not-allowed
+               disabled:opacity-50
+               disabled:active:scale-100;
+    }
+
+}
+
+
+/* ========================================
+   DAY 11 - SaaS Project Delivery
+======================================== */
+
+@layer components {
+
+    /* Shared Page Layout */
+
+    .page-container {
+        @apply mx-auto max-w-7xl
+               p-4 sm:p-6 lg:p-8;
+    }
+
+    .page-eyebrow {
+        @apply text-sm font-semibold
+               tracking-widest text-rose-soft;
+    }
+
+    .page-title {
+        @apply mt-2 text-3xl
+               font-extrabold tracking-tight
+               sm:text-4xl lg:text-5xl;
+    }
+
+
+    /* Project Components */
+
+    .project-icon {
+        @apply grid size-12 place-items-center
+               rounded-xl bg-violet-dark
+               text-xl text-peach;
+    }
+
+    .project-progress {
+        @apply mt-3 block h-3 w-full
+               overflow-hidden rounded-full
+               bg-surface-light;
+
+        appearance: none;
+        accent-color: var(--color-peach);
+    }
+
+    .project-progress::-webkit-progress-bar {
+        background-color: var(--color-surface-light);
+        border-radius: 9999px;
+    }
+
+    .project-progress::-webkit-progress-value {
+        background-color: var(--color-peach);
+        border-radius: 9999px;
+    }
+
+    .project-progress::-moz-progress-bar {
+        background-color: var(--color-peach);
+        border-radius: 9999px;
+    }
+
+
+    /* Kanban Board */
+
+    .kanban-column {
+        @apply space-y-4 rounded-2xl
+               border border-peach/10
+               bg-surface p-4;
+    }
+
+    .task-card {
+        @apply rounded-xl border border-peach/10
+               bg-surface-light p-4
+               transition
+               hover:border-mauve
+               hover:shadow-lg;
+    }
+
+    .task-avatar {
+        @apply grid size-8 place-items-center
+               rounded-full bg-mauve
+               text-xs font-bold text-cream;
+    }
+
+
+    /* Pricing */
+
+    .pricing-card {
+        @apply flex h-full flex-col
+               rounded-3xl border border-peach/10
+               bg-surface p-6 lg:p-8
+               shadow-lg transition
+               hover:shadow-xl;
+    }
+
+
+    /* Reusable Buttons */
+
+    .primary-button {
+        @apply block w-full rounded-xl
+               bg-peach px-5 py-3
+               text-center font-bold
+               text-background transition
+               hover:bg-cream
+               focus-visible:outline-2
+               focus-visible:outline-offset-4
+               focus-visible:outline-peach;
+    }
+
+    .secondary-button {
+        @apply block w-full rounded-xl
+               border border-mauve
+               bg-surface-light px-5 py-3
+               text-center font-bold
+               text-peach transition
+               hover:bg-violet-dark
+               focus-visible:outline-2
+               focus-visible:outline-offset-4
+               focus-visible:outline-peach;
+    }
+
+}

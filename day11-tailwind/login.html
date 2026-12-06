@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TaskFlow</title>
+</head>
+
+<body class="min-h-screen bg-background font-sans text-cream">
+
+    <main class="flex min-h-screen items-center
+                 justify-center px-4 py-12">
+
+        <div class="w-full max-w-md">
+
+            <!-- Logo -->
+
+            <a href="./index.html"
+                class="mb-8 flex items-center justify-center
+                       gap-2 text-3xl font-extrabold">
+
+                <span class="grid size-10 place-items-center
+                             rounded-xl bg-mauve text-peach">
+                    ✦
+                </span>
+
+                <span>
+                    task<span class="text-peach">flow.</span>
+                </span>
+
+            </a>
+
+            <!-- Login Card -->
+
+            <section class="rounded-3xl border border-peach/10
+                            bg-surface p-6 shadow-2xl sm:p-8">
+
+                <div class="mb-8 text-center">
+
+                    <h1 class="text-3xl font-extrabold">
+                        Welcome <span class="text-peach">back.</span>
+                    </h1>
+
+                    <p class="mt-3 text-sm text-secondary">
+                        Sign in to your TaskFlow workspace.
+                    </p>
+
+                </div>
+
+                <form id="login-form"
+                    class="auth-form space-y-5" novalidate>
+
+                    <!-- Email -->
+
+                    <div>
+
+                        <label for="email" class="auth-label">
+                            Email address
+                        </label>
+
+                        <input type="email"
+                            id="email"
+                            name="email"
+                            class="auth-input"
+                            placeholder="name@example.com"
+                            autocomplete="email"
+                            aria-describedby="email-error"
+                            required>
+
+                        <p id="email-error" class="auth-error hidden">
+                        </p>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div>
+
+                        <label for="password" class="auth-label">
+                            Password
+                        </label>
+
+                        <input type="password"
+                            id="password"
+                            name="password"
+                            class="auth-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            aria-describedby="password-error"
+                            minlength="8"
+                            required>
+
+                        <p id="password-error" class="auth-error hidden">
+                        </p>
+
+                    </div>
+
+                    <!-- Remember Me -->
+
+                    <label class="flex items-center gap-2
+                                  text-sm text-secondary">
+
+                        <input type="checkbox"
+                            class="size-4 accent-mauve">
+
+                        Remember me
+
+                    </label>
+
+                    <!-- Submit Button -->
+
+                    <button type="submit" class="auth-button">
+                        Sign in
+                    </button>
+
+                    <p class="form-message hidden text-center
+                              text-sm text-green-300"
+                        role="status">
+                    </p>
+
+                </form>
+
+                <p class="mt-6 text-center text-sm text-secondary">
+
+                    Don't have an account?
+
+                    <a href="./register.html"
+                        class="font-bold text-peach hover:underline">
+                        Create account
+                    </a>
+
+                </p>
+
+            </section>
+
+            <a href="./index.html"
+                class="mt-6 block text-center text-sm
+                       text-secondary hover:text-peach">
+
+                ← Back to homepage
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>

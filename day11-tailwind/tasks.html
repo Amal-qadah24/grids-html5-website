@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Boards | TaskFlow</title>
+</head>
+
+<body class="bg-background font-sans text-cream">
+
+    <div class="min-h-screen lg:flex">
+
+        <div id="app-sidebar"></div>
+
+        <main class="min-w-0 flex-1">
+
+            <div id="app-header"></div>
+
+            <div class="page-container">
+
+                <section class="mb-8">
+
+                    <p class="page-eyebrow">TEAM PRODUCTIVITY</p>
+
+                    <h1 class="page-title">
+                        Task <span class="text-peach">boards.</span>
+                    </h1>
+
+                    <p class="mt-3 text-secondary">
+                        Organize your team's daily work.
+                    </p>
+
+                </section>
+
+
+                <!-- Kanban Board -->
+
+                <section class="grid grid-cols-1 gap-5
+                                xl:grid-cols-3">
+
+                    <!-- To Do Column -->
+
+                    <section class="kanban-column">
+
+                        <div class="mb-5 flex items-center gap-3">
+
+                            <span class="size-3 rounded-full
+                                         bg-violet-400"></span>
+
+                            <h2 class="font-bold">To do</h2>
+
+                            <span class="ml-auto text-sm text-secondary">
+                                3 tasks
+                            </span>
+
+                        </div>
+
+                        <article class="task-card">
+
+                            <span class="text-xs text-rose-soft">
+                                DESIGN
+                            </span>
+
+                            <h3 class="mt-2 font-semibold">
+                                Design homepage
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Prepare new landing page sections.
+                            </p>
+
+                            <div class="mt-4 flex items-center
+                                        justify-between">
+
+                                <span class="text-xs text-red-300">
+                                    High priority
+                                </span>
+
+                                <span class="task-avatar">TF</span>
+
+                            </div>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <span class="text-xs text-rose-soft">
+                                CONTENT
+                            </span>
+
+                            <h3 class="mt-2 font-semibold">
+                                Review content
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Review website copy and headings.
+                            </p>
+
+                            <span class="mt-4 inline-block
+                                         text-xs text-secondary">
+
+                                Normal priority
+
+                            </span>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Plan campaign
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Prepare marketing milestones.
+                            </p>
+
+                        </article>
+
+                    </section>
+
+
+                    <!-- In Progress Column -->
+
+                    <section class="kanban-column">
+
+                        <div class="mb-5 flex items-center gap-3">
+
+                            <span class="size-3 rounded-full
+                                         bg-yellow-400"></span>
+
+                            <h2 class="font-bold">In progress</h2>
+
+                            <span class="ml-auto text-sm text-secondary">
+                                3 tasks
+                            </span>
+
+                        </div>
+
+                        <article class="task-card">
+
+                            <span class="text-xs text-rose-soft">
+                                DEVELOPMENT
+                            </span>
+
+                            <h3 class="mt-2 font-semibold">
+                                Build dashboard
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Implement dashboard UI components.
+                            </p>
+
+                            <progress class="project-progress"
+                                value="75" max="100"
+                                aria-label="Dashboard progress">
+                                75%
+                            </progress>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Update navigation
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Connect all TaskFlow pages.
+                            </p>
+
+                            <span class="mt-4 inline-block
+                                         text-xs text-yellow-300">
+                                In progress
+                            </span>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Test responsive layouts
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Check mobile and desktop screens.
+                            </p>
+
+                        </article>
+
+                    </section>
+
+
+                    <!-- Done Column -->
+
+                    <section class="kanban-column">
+
+                        <div class="mb-5 flex items-center gap-3">
+
+                            <span class="size-3 rounded-full
+                                         bg-green-400"></span>
+
+                            <h2 class="font-bold">Done</h2>
+
+                            <span class="ml-auto text-sm text-secondary">
+                                3 tasks
+                            </span>
+
+                        </div>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Setup Vite
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Configure Tailwind development.
+                            </p>
+
+                            <span class="mt-4 inline-block
+                                         text-xs text-green-300">
+                                ✓ Completed
+                            </span>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Create login page
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Implement authentication UI.
+                            </p>
+
+                            <span class="mt-4 inline-block
+                                         text-xs text-green-300">
+                                ✓ Completed
+                            </span>
+
+                        </article>
+
+                        <article class="task-card">
+
+                            <h3 class="font-semibold">
+                                Build SaaS hero
+                            </h3>
+
+                            <p class="mt-2 text-sm text-secondary">
+                                Complete responsive landing section.
+                            </p>
+
+                            <span class="mt-4 inline-block
+                                         text-xs text-green-300">
+                                ✓ Completed
+                            </span>
+
+                        </article>
+
+                    </section>
+
+                </section>
+
+                <p class="mt-8 text-sm text-secondary">
+                    Demo task board with illustrative data.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
